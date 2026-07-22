@@ -5,9 +5,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1>Daftar Post</h1>
-    @auth
-        <a href="{{ route('posts.create') }}" class="btn btn-primary">Tambah Post</a>
-    @endauth
+    <a href="{{ route('posts.create') }}" class="btn btn-primary">Tambah Post</a>
 </div>
 
 <table class="table table-bordered table-striped">
@@ -28,15 +26,13 @@
                 <td><span class="badge bg-{{ $post->status === 'published' ? 'success' : 'secondary' }}">{{ $post->status }}</span></td>
                 <td>{{ $post->created_at->format('d-m-Y H:i') }}</td>
                 <td>
-                    <a href="{{ route('posts.show', $post) }}" class="btn btn-sm btn-info text-white">Lihat</a>
-                    @auth
-                        <a href="{{ route('posts.edit', $post) }}" class="btn btn-sm btn-warning text-white">Edit</a>
-                        <form action="{{ route('posts.destroy', $post) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus post ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm btn-danger">Hapus</button>
-                        </form>
-                    @endauth
+                    <a href="{{ route('posts.show', $post) }}" class="btn btn-sm btn-info">Lihat</a>
+                    <a href="{{ route('posts.edit', $post) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ route('posts.destroy', $post) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus post ini?')">
+                        @csrf
+                        @method('DELETE')
+                        <button class="btn btn-sm btn-danger">Hapus</button>
+                    </form>
                 </td>
             </tr>
         @empty
@@ -47,3 +43,4 @@
 
 {{ $posts->links() }}
 @endsection
+
