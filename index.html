@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Modul 4 - Master Pembelajaran Linux Coding & Shell</title>
+    <meta name="description" content="Modul Pembelajaran Interaktif Linux Shell: Navigasi cd, Perintah cat, strings, dan Pengolahan Berkas dengan Checkpoint Interaktif.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-terminal"></i></div>
+                <div class="brand-text">
+                    <h2>LINUX LAB</h2>
+                    <span>Modul 4 • Pemrograman Shell</span>
+                </div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span>Progres Belajar</span>
+                    <strong id="progress-percent">0%</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="checkpoint-badges">
+                    <span class="badge" id="badge-bab1"><i class="fa-solid fa-circle-notch"></i> Bab 1</span>
+                    <span class="badge" id="badge-bab2"><i class="fa-solid fa-circle-notch"></i> Bab 2</span>
+                    <span class="badge" id="badge-bab3"><i class="fa-solid fa-circle-notch"></i> Bab 3</span>
+                    <span class="badge" id="badge-bab4"><i class="fa-solid fa-circle-notch"></i> Bab 4</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li>
+                        <a href="#overview" class="nav-link active" data-target="overview">
+                            <i class="fa-solid fa-compass"></i> Overview & Petunjuk
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bab1" class="nav-link" data-target="bab1">
+                            <i class="fa-solid fa-folder-tree"></i> Bab 1: Navigasi (<code>cd</code>, <code>pwd</code>, <code>ls</code>)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bab2" class="nav-link" data-target="bab2">
+                            <i class="fa-solid fa-file-code"></i> Bab 2: Berkas (<code>touch</code>, <code>cat</code>, <code>echo</code>)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bab3" class="nav-link" data-target="bab3">
+                            <i class="fa-solid fa-magnifying-glass-code"></i> Bab 3: Analisis (<code>strings</code>, <code>grep</code>)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bab4" class="nav-link" data-target="bab4">
+                            <i class="fa-solid fa-trophy"></i> Bab 4: Misi Checkpoint Final
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#simulator" class="nav-link" data-target="simulator">
+                            <i class="fa-solid fa-terminal"></i> Terminal Simulator CLI
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#cheatsheet" class="nav-link" data-target="cheatsheet">
+                            <i class="fa-solid fa-book-bookmark"></i> Cheat Sheet Perintah
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p><i class="fa-solid fa-hard-drive"></i> Lokasi Modul: Downloads/web-mobul-4</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Top Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="current-page-title">Panduan Modul 4 Linux Coding</h1>
+                    <p id="current-page-subtitle">Pelajari Navigasi `cd`, Pengolahan Teks `cat`, & Analisis Biner `strings` secara terstruktur.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="btn-reset-progress"><i class="fa-solid fa-rotate-left"></i> Reset Progres</button>
+                    <button class="btn btn-primary" id="btn-toggle-terminal"><i class="fa-solid fa-terminal"></i> Buka Terminal CLI</button>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- SECTION: OVERVIEW -->
+                <section id="section-overview" class="content-section active">
+                    <div class="hero-banner">
+                        <div class="hero-text">
+                            <span class="hero-tag"><i class="fa-solid fa-rocket"></i> Selamat Datang di Modul 4</span>
+                            <h2>Menguasai Dasar Terminal & Modul Linux</h2>
+                            <p>Modul ini dirancang untuk membimbing Anda langkah demi langkah dalam memahami pengoperasian sistem operasi Linux melalui Perintah Baris (*Command Line Interface*). Setiap bab dilengkapi dengan penjelasan teori, contoh praktis, dan **Checkpoint Interaktif**.</p>
+                            <div class="hero-buttons">
+                                <button class="btn btn-primary btn-lg start-course-btn" data-target="bab1">
+                                    <i class="fa-solid fa-play"></i> Mulai Bab 1: Navigasi Direktori
+                                </button>
+                                <a href="#simulator" class="btn btn-glass btn-lg nav-link" data-target="simulator">
+                                    <i class="fa-solid fa-terminal"></i> Coba Terminal Simulator
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hero-illustration">
+                            <div class="terminal-mini-preview">
+                                <div class="term-head">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="title">bash - 80x24</span>
+                                </div>
+                                <div class="term-body">
+                                    <p class="line"><span class="user">student@linux</span>:<span class="path">~</span>$ pwd</p>
+                                    <p class="output">/home/student</p>
+                                    <p class="line"><span class="user">student@linux</span>:<span class="path">~</span>$ cd Downloads/web-mobul-4</p>
+                                    <p class="line"><span class="user">student@linux</span>:<span class="path">~/Downloads/web-mobul-4</span>$ cat info.txt</p>
+                                    <p class="output highlight">Modul 4 Linux Coding: Selesai Bab 1-4!</p>
+                                    <p class="line"><span class="user">student@linux</span>:<span class="path">~/Downloads/web-mobul-4</span>$ <span class="cursor">_</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="card-feature">
+                            <div class="card-icon blue"><i class="fa-solid fa-folder-tree"></i></div>
+                            <h3>1. Navigasi Direktori (`cd`)</h3>
+                            <p>Pahami hirarki direktori Linux, berpindah folder dengan path relatif & absolut, serta kembali ke direktori sebelumnya.</p>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon emerald"><i class="fa-solid fa-file-lines"></i></div>
+                            <h3>2. Pembuatan & Operasi Berkas (`cat`)</h3>
+                            <p>Pelajari cara membuat berkas dengan <code>touch</code>, menggabungkan & membaca isi berkas dengan <code>cat</code>, serta pengarah masukan/keluaran (redirection).</p>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon purple"><i class="fa-solid fa-microchip"></i></div>
+                            <h3>3. Analisis String & Biner (`strings`)</h3>
+                            <p>Temukan teks tersembunyi (*human-readable ASCII*) pada berkas biner/executable menggunakan utilitas <code>strings</code> & <code>grep</code>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: BAB 1 -->
+                <section id="section-bab1" class="content-section">
+                    <div class="chapter-header">
+                        <span class="chapter-badge">BAB 1</span>
+                        <h2>Navigasi & Struktur Direktori Linux (<code>cd</code>, <code>pwd</code>, <code>ls</code>)</h2>
+                        <p class="chapter-intro">Pada bab ini, Anda akan mempelajari cara berpindah direktori (*change directory*) dan memeriksa posisi Anda di dalam hirarki berkas Linux.</p>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>1.1 Konsep Hirarki File System Linux</h3>
+                        <p>Tidak seperti Windows yang menggunakan Drive letter (seperti <code>C:\</code> atau <code>D:\</code>), Linux menggunakan struktur pohon tunggal yang dimulai dari akar atau **Root Directory** (dilambangkan dengan simbol <code>/</code>).</p>
+                        
+                        <div class="diagram-box">
+                            <pre class="tree-diagram">
+/ (Root)
+├── bin (Perintah eksekusi utama)
+├── etc (Berkas konfigurasi sistem)
+├── home (Direktori utama pengguna)
+│   └── student (Home folder pengguna ~)
+│       ├── Desktop
+│       ├── Documents
+│       └── Downloads
+│           └── web-mobul-4 (Folder Modul Ini)
+└── var (Berkas log & data sementara)
+                            </pre>
+                        </div>
+
+                        <h3>1.2 Perintah <code>pwd</code> (Print Working Directory)</h3>
+                        <p>Digunakan untuk menampilkan jalur (*path*) lengkap direktori tempat Anda berada saat ini.</p>
+                        <div class="code-block">
+                            <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <pre><code>$ pwd
+/home/student/Downloads/web-mobul-4</code></pre>
+                        </div>
+
+                        <h3>1.3 Perintah <code>ls</code> (List Directory Contents)</h3>
+                        <p>Digunakan untuk melihat daftar berkas dan folder di dalam direktori.</p>
+                        <ul class="feature-list">
+                            <li><code>ls</code> : Menampilkan daftar nama berkas sederhana.</li>
+                            <li><code>ls -l</code> : Menampilkan format panjang (*long format*) mencakup hak akses, pemilik, ukuran, dan tanggal modifikasi.</li>
+                            <li><code>ls -a</code> : Menampilkan semua berkas termasuk berkas tersembunyi (*hidden files*) yang diawali dengan tanda titik (<code>.</code>).</li>
+                            <li><code>ls -lh</code> : Menampilkan ukuran berkas yang mudah dibaca manusia (*human-readable* seperti KB, MB).</li>
+                        </ul>
+
+                        <h3>1.4 Perintah <code>cd</code> (Change Directory / Berpindah)</h3>
+                        <p>Perintah <code>cd</code> digunakan untuk berpindah dari satu direktori ke direktori lain. Berikut adalah sintaks dan variasi penggunaannya:</p>
+                        
+                        <div class="table-container">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Perintah</th>
+                                        <th>Fungsi / Penjelasan</th>
+                                        <th>Contoh Penggunaan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>cd [direktori]</code></td>
+                                        <td>Pindah ke direktori tujuan (Relatif/Absolut).</td>
+                                        <td><code>cd Downloads/web-mobul-4</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cd ..</code></td>
+                                        <td>Pindah naik 1 tingkat ke direktori induk (*parent directory*).</td>
+                                        <td><code>cd ..</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cd ~</code> atau <code>cd</code></td>
+                                        <td>Kembali langsung ke direktori Home pengguna saat ini.</td>
+                                        <td><code>cd ~</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cd -</code></td>
+                                        <td>Kembali ke direktori yang dikunjungi sebelumnya.</td>
+                                        <td><code>cd -</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cd /</code></td>
+                                        <td>Berpindah langsung ke direktori Root sistem.</td>
+                                        <td><code>cd /</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- CHECKPOINT BAB 1 -->
+                    <div class="checkpoint-box" id="cp-box-1">
+                        <div class="cp-header">
+                            <div class="cp-title">
+                                <i class="fa-solid fa-flag"></i>
+                                <div>
+                                    <h4>Tantangan Checkpoint 1: Navigasi Direktori</h4>
+                                    <p>Selesaikan tantangan berikut di Terminal Simulator untuk menyelesaikan Bab 1!</p>
+                                </div>
+                            </div>
+                            <span class="cp-status" id="cp1-status-label"><i class="fa-solid fa-clock"></i> Belum Selesai</span>
+                        </div>
+                        <div class="cp-task">
+                            <p><strong>Tugas Anda:</strong> Gunakan perintah <code>cd</code> di Terminal Simulator untuk berpindah dari direktori Home ke direktori <code>Downloads/web-mobul-4/projects</code>, kemudian ketik <code>pwd</code> untuk verifikasi.</p>
+                            <div class="cp-action">
+                                <button class="btn btn-emerald" onclick="openTerminalWithCommand('cd Downloads/web-mobul-4/projects')">
+                                    <i class="fa-solid fa-terminal"></i> Buka Terminal & Kerjakan Checkpoint 1
+                                </button>
+                                <button class="btn btn-outline" onclick="checkCheckpoint(1)">
+                                    <i class="fa-solid fa-circle-check"></i> Verifikasi Checkpoint 1
+                                </button>
+                            </div>
+                        </div>
+                        <div class="cp-feedback" id="cp1-feedback"></div>
+                    </div>
+                </section>
+
+                <!-- SECTION: BAB 2 -->
+                <section id="section-bab2" class="content-section">
+                    <div class="chapter-header">
+                        <span class="chapter-badge">BAB 2</span>
+                        <h2>Membuat, Menulis, & Membaca Berkas (<code>touch</code>, <code>mkdir</code>, <code>cat</code>, <code>echo</code>)</h2>
+                        <p class="chapter-intro">Pada bab ini, Anda akan menguasai cara membuat berkas/folder baru, menulis konten teks, serta menampilkan isi berkas menggunakan perintah <code>cat</code>.</p>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>2.1 Membuat Direktori dengan <code>mkdir</code></h3>
+                        <p>Perintah <code>mkdir</code> (*make directory*) digunakan untuk membuat direktori baru.</p>
+                        <div class="code-block">
+                            <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <pre><code># Membuat satu folder
+$ mkdir modul_linux
+
+# Membuat sub-folder bertingkat sekaligus dengan opsi -p
+$ mkdir -p modul_linux/bab1/latihan</code></pre>
+                        </div>
+
+                        <h3>2.2 Membuat Berkas Kosong dengan <code>touch</code></h3>
+                        <p>Perintah <code>touch</code> membuat berkas baru jika belum ada, atau memperbarui waktu modifikasi (*timestamp*) berkas jika sudah ada.</p>
+                        <div class="code-block">
+                            <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <pre><code>$ touch catatan.txt laporan.log</code></pre>
+                        </div>
+
+                        <h3>2.3 Menulis Teks dengan <code>echo</code> & Redireksi Operator</h3>
+                        <p>Operator Redireksi Teks di Linux sangat penting untuk membuat atau memperbarui berkas tanpa editor teks:</p>
+                        <ul class="feature-list">
+                            <li><code>&gt;</code> (Overwrite Redirect): Menulis ulang (menimpa) isi berkas.</li>
+                            <li><code>&gt;&gt;</code> (Append Redirect): Menambahkan teks baru di akhir baris berkas tanpa menghapus isi lama.</li>
+                        </ul>
+                        <div class="code-block">
+                            <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <pre><code># Menimpa / membuat berkas baru dengan isi teks
+$ echo "Halo Pembaca Modul 4 Linux" > pesan.txt
+
+# Menambahkan baris baru di akhir berkas
+$ echo "Tambahan baris kedua pada modul." >> pesan.txt</code></pre>
+                        </div>
+
+                        <h3>2.4 Perintah <code>cat</code> (Concatenate & Display Files)</h3>
+                        <p>Perintah <code>cat</code> adalah utilitas bawaan Linux paling populer untuk menampilkan isi berkas teks ke layar (*stdout*), menggabungkan berkas, dan membuat berkas baru.</p>
+                        
+                        <div class="table-container">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Penggunaan Perintah</th>
+                                        <th>Fungsi Utama</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>cat file.txt</code></td>
+                                        <td>Menampilkan seluruh isi <code>file.txt</code> di terminal.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cat -n file.txt</code></td>
+                                        <td>Menampilkan isi berkas dilengkapi nomor baris (*line numbers*).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cat file1.txt file2.txt</code></td>
+                                        <td>Menampilkan gabungan dua atau lebih berkas secara berurutan.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>cat file1.txt file2.txt &gt; gabungan.txt</code></td>
+                                        <td>Menggabungkan isi <code>file1</code> dan <code>file2</code> lalu menyimpannya ke <code>gabungan.txt</code>.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- CHECKPOINT BAB 2 -->
+                    <div class="checkpoint-box" id="cp-box-2">
+                        <div class="cp-header">
+                            <div class="cp-title">
+                                <i class="fa-solid fa-flag"></i>
+                                <div>
+                                    <h4>Tantangan Checkpoint 2: Operasi Berkas & `cat`</h4>
+                                    <p>Buat berkas catatan dan baca isinya menggunakan `cat`!</p>
+                                </div>
+                            </div>
+                            <span class="cp-status" id="cp2-status-label"><i class="fa-solid fa-clock"></i> Belum Selesai</span>
+                        </div>
+                        <div class="cp-task">
+                            <p><strong>Tugas Anda:</strong></p>
+                            <ol>
+                                <li>Buat file bernama <code>tugas4.txt</code> dengan isi <code>"Modul 4 Linux Berhasil Ditulis"</code> menggunakan perintah <code>echo</code>.</li>
+                                <li>Tampilkan isi file tersebut di terminal menggunakan perintah <code>cat tugas4.txt</code>.</li>
+                            </ol>
+                            <div class="cp-action">
+                                <button class="btn btn-emerald" onclick="openTerminalWithCommand('echo &quot;Modul 4 Linux Berhasil Ditulis&quot; > tugas4.txt')">
+                                    <i class="fa-solid fa-terminal"></i> Buka Terminal Simulator
+                                </button>
+                                <button class="btn btn-outline" onclick="checkCheckpoint(2)">
+                                    <i class="fa-solid fa-circle-check"></i> Verifikasi Checkpoint 2
+                                </button>
+                            </div>
+                        </div>
+                        <div class="cp-feedback" id="cp2-feedback"></div>
+                    </div>
+                </section>
+
+                <!-- SECTION: BAB 3 -->
+                <section id="section-bab3" class="content-section">
+                    <div class="chapter-header">
+                        <span class="chapter-badge">BAB 3</span>
+                        <h2>Analisis Teks & Ekstraksi Biner (<code>strings</code>, <code>grep</code>, <code>head</code>)</h2>
+                        <p class="chapter-intro">Pelajari cara mencari kata kunci, mengekstrak data dari berkas biner/executable menggunakan <code>strings</code>, dan melakukan filter teks tingkat lanjut.</p>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>3.1 Apa itu Perintah <code>strings</code>?</h3>
+                        <p>Ketika Anda mencoba membuka berkas biner (seperti aplikasi terkompilasi, berkas <code>.exe</code>, <code>.so</code>, atau gambar) menggunakan perintah <code>cat</code>, layar terminal Anda akan dipenuhi karakter acak (*garbage character*) yang tidak terbaca.</p>
+                        <p>Perintah <code>strings</code> memfilter berkas biner dan hanya menampilkan karakter teks bertipe **ASCII / printable text** (minimal 4 karakter berturut-turut). Perintah ini sering digunakan oleh pemrogram Linux, analis keamanan (reverse engineering), dan sysadmin untuk:</p>
+                        <ul class="feature-list">
+                            <li>Melihat teks pesan, error log, atau lisensi yang tertanam di dalam program biner.</li>
+                            <li>Mencari URL, kunci konfigurasi, atau kata kunci rahasia yang tersembunyi.</li>
+                            <li>Menganalisis isi berkas yang rusak (*corrupted files*).</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <pre><code># Contoh menjalankan strings pada file biner program
+$ strings app_binary.bin
+
+# Menggabungkan strings dengan grep untuk mencari kata kunci spesifik
+$ strings app_binary.bin | grep "FLAG"</code></pre>
+                        </div>
+
+                        <h3>3.2 Perintah <code>grep</code> (Global Regular Expression Print)</h3>
+                        <p><code>grep</code> adalah perintah pencarian baris yang mengandung pola kata tertentu dalam satu atau banyak berkas.</p>
+                        <div class="table-container">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Opsi Grep</th>
+                                        <th>Keterangan</th>
+                                        <th>Contoh</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>grep "pola" file.txt</code></td>
+                                        <td>Mencari baris yang persis cocok dengan kata "pola".</td>
+                                        <td><code>grep "SUCCESS" server.log</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>grep -i "pola" file.txt</code></td>
+                                        <td>Pencarian tidak peka huruf besar/kecil (*case-insensitive*).</td>
+                                        <td><code>grep -i "error" log.txt</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>grep -n "pola" file.txt</code></td>
+                                        <td>Menampilkan nomor baris letak kata ditemukan.</td>
+                                        <td><code>grep -n "root" /etc/passwd</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>3.3 Membaca Sebagian Berkas (<code>head</code> & <code>tail</code>)</h3>
+                        <p>Jika berkas sangat panjang, Anda dapat membaca 10 baris pertama dengan <code>head</code> atau 10 baris terakhir dengan <code>tail</code>.</p>
+                        <div class="code-block">
+                            <button class="btn-copy" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <pre><code># Menampilkan 5 baris pertama
+$ head -n 5 log_aktivitas.txt
+
+# Menampilkan 5 baris terakhir
+$ tail -n 5 log_aktivitas.txt</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- CHECKPOINT BAB 3 -->
+                    <div class="checkpoint-box" id="cp-box-3">
+                        <div class="cp-header">
+                            <div class="cp-title">
+                                <i class="fa-solid fa-flag"></i>
+                                <div>
+                                    <h4>Tantangan Checkpoint 3: Ekstraksi String Biner</h4>
+                                    <p>Gunakan `strings` & `grep` untuk mengekstrak kunci rahasia!</p>
+                                </div>
+                            </div>
+                            <span class="cp-status" id="cp3-status-label"><i class="fa-solid fa-clock"></i> Belum Selesai</span>
+                        </div>
+                        <div class="cp-task">
+                            <p><strong>Tugas Anda:</strong> Di dalam sistem simulator terdapat berkas biner bernama <code>system_core.bin</code>. Ekstrak string terbaca dari berkas tersebut menggunakan perintah <code>strings system_core.bin</code> dan cari kunci rahasia berpola <code>SECRET_KEY</code>!</p>
+                            <div class="cp-action">
+                                <button class="btn btn-emerald" onclick="openTerminalWithCommand('strings system_core.bin | grep SECRET')">
+                                    <i class="fa-solid fa-terminal"></i> Buka Terminal Simulator
+                                </button>
+                                <button class="btn btn-outline" onclick="checkCheckpoint(3)">
+                                    <i class="fa-solid fa-circle-check"></i> Verifikasi Checkpoint 3
+                                </button>
+                            </div>
+                        </div>
+                        <div class="cp-feedback" id="cp3-feedback"></div>
+                    </div>
+                </section>
+
+                <!-- SECTION: BAB 4 -->
+                <section id="section-bab4" class="content-section">
+                    <div class="chapter-header">
+                        <span class="chapter-badge">BAB 4</span>
+                        <h2>Misi Checkpoint Final & Evaluasi Praktikum</h2>
+                        <p class="chapter-intro">Uji seluruh pemahaman Anda tentang navigasi direktori (`cd`), pembuatan & pembacaan berkas (`cat`), serta analisis string biner (`strings`) dalam misi komprehensif ini.</p>
+                    </div>
+
+                    <div class="article-card">
+                        <h3>📋 Deskripsi Misi Final Praktikum Modul 4</h3>
+                        <p>Anda berperan sebagai seorang System Administrator Linux yang ditugaskan untuk melakukan investigasi dan penataan struktur direktori pada server web `Downloads/web-mobul-4`.</p>
+                        
+                        <div class="mission-checklist">
+                            <h4><i class="fa-solid fa-list-check"></i> Daftar Langkah Misi:</h4>
+                            <ol>
+                                <li>Navigasi ke direktori root praktikum: <code>cd /home/student/Downloads/web-mobul-4</code></li>
+                                <li>Buat folder baru bernama <code>output_logs</code> dengan perintah <code>mkdir -p output_logs</code>.</li>
+                                <li>Ekstrak string terbaca dari berkas <code>firmware.bin</code> menggunakan <code>strings firmware.bin</code> dan simpan hasilnya ke <code>output_logs/extracted.txt</code>.</li>
+                                <li>Tampilkan isi berkas <code>output_logs/extracted.txt</code> menggunakan perintah <code>cat</code>.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- CHECKPOINT BAB 4 -->
+                    <div class="checkpoint-box" id="cp-box-4">
+                        <div class="cp-header">
+                            <div class="cp-title">
+                                <i class="fa-solid fa-trophy"></i>
+                                <div>
+                                    <h4>Tantangan Checkpoint Final Modul 4</h4>
+                                    <p>Selesaikan seluruh rangkaian perintah di atas untuk mengklaim kelulusan Modul 4!</p>
+                                </div>
+                            </div>
+                            <span class="cp-status" id="cp4-status-label"><i class="fa-solid fa-clock"></i> Belum Selesai</span>
+                        </div>
+                        <div class="cp-task">
+                            <div class="cp-action">
+                                <button class="btn btn-emerald btn-lg" onclick="openTerminalWithCommand('cd /home/student/Downloads/web-mobul-4')">
+                                    <i class="fa-solid fa-terminal"></i> Jalankan Misi di Terminal
+                                </button>
+                                <button class="btn btn-outline btn-lg" onclick="checkCheckpoint(4)">
+                                    <i class="fa-solid fa-award"></i> Verifikasi Misi Final & Klaim Kelulusan
+                                </button>
+                            </div>
+                        </div>
+                        <div class="cp-feedback" id="cp4-feedback"></div>
+                    </div>
+
+                    <!-- CERTIFICATE / SUCCESS MODAL BOX -->
+                    <div class="certificate-box hidden" id="certificate-box">
+                        <div class="cert-card">
+                            <div class="cert-badge"><i class="fa-solid fa-award"></i></div>
+                            <h2>SERTIFIKAT KELULUSAN</h2>
+                            <h3>Modul 4: Linux Shell & Command Line Mastery</h3>
+                            <p>Diberikan kepada Pengguna atas keberhasilannya menguasai Perintah Navigasi <code>cd</code>, Pengolahan Berkas <code>cat</code>, dan Ekstraksi Biner <code>strings</code>.</p>
+                            <div class="cert-footer">
+                                <span>Status: <strong>LULUS (100%)</strong></span>
+                                <span>Lokasi: <code>Downloads/web-mobul-4</code></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: SIMULATOR -->
+                <section id="section-simulator" class="content-section">
+                    <div class="chapter-header">
+                        <span class="chapter-badge">LIVE LAB</span>
+                        <h2>Terminal Linux CLI Simulator Interaktif</h2>
+                        <p class="chapter-intro">Gunakan terminal ini untuk melatih semua perintah Linux: <code>cd</code>, <code>pwd</code>, <code>ls</code>, <code>mkdir</code>, <code>touch</code>, <code>cat</code>, <code>echo</code>, <code>strings</code>, <code>grep</code>, <code>clear</code>, <code>help</code>.</p>
+                    </div>
+
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <div class="window-buttons">
+                                <span class="btn-win close"></span>
+                                <span class="btn-win minimize"></span>
+                                <span class="btn-win maximize"></span>
+                            </div>
+                            <div class="terminal-title">bash - student@linux: <span id="term-cwd-title">~</span></div>
+                            <div class="terminal-tools">
+                                <button class="btn-term-action" onclick="runSimulatorCommand('help')"><i class="fa-solid fa-circle-question"></i> Help</button>
+                                <button class="btn-term-action" onclick="runSimulatorCommand('clear')"><i class="fa-solid fa-broom"></i> Clear</button>
+                            </div>
+                        </div>
+                        <div class="terminal-body-interactive" id="terminal-output" onclick="focusTerminalInput()">
+                            <div class="term-welcome">
+                                <p>Welcome to Linux CLI Laboratory Simulator [Modul 4]</p>
+                                <p>Ketik <span class="cmd-highlight">help</span> untuk daftar perintah yang tersedia, atau cobalah perintah <span class="cmd-highlight">pwd</span>, <span class="cmd-highlight">ls -l</span>, <span class="cmd-highlight">cd Downloads/web-mobul-4</span>, <span class="cmd-highlight">cat info.txt</span>, <span class="cmd-highlight">strings system_core.bin</span>.</p>
+                                <hr class="term-hr">
+                            </div>
+                            <!-- Dynamic Command Lines Output Here -->
+                        </div>
+                        <div class="terminal-input-bar">
+                            <span class="prompt-user">student@linux</span>:<span class="prompt-path" id="term-prompt-path">~</span>$&nbsp;
+                            <input type="text" id="terminal-input" placeholder="Ketik perintah linux di sini (cth: cd, cat, strings)..." autocomplete="off" spellcheck="false">
+                            <button class="btn-send-cmd" onclick="submitTerminalInput()"><i class="fa-solid fa-paper-plane"></i> Kirim</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: CHEATSHEET -->
+                <section id="section-cheatsheet" class="content-section">
+                    <div class="chapter-header">
+                        <span class="chapter-badge">REFERENSI</span>
+                        <h2>Cheat Sheet Ringkasan Perintah Linux Modul 4</h2>
+                        <p class="chapter-intro">Tabel acuan cepat perintah utama beserta sintaks dan penjelasan fungsinya.</p>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card-cheat">
+                            <h3><i class="fa-solid fa-folder-tree"></i> Perintah Navigasi & Direktori</h3>
+                            <ul class="cheat-list">
+                                <li><code>pwd</code> : Menampilkan path direktori kerja aktif.</li>
+                                <li><code>cd [folder]</code> : Pindah ke direktori tujuan.</li>
+                                <li><code>cd ..</code> : Pindah ke satu direktori di atasnya.</li>
+                                <li><code>cd ~</code> : Pindah ke home folder (<code>/home/student</code>).</li>
+                                <li><code>cd -</code> : Kembali ke direktori sebelumnya.</li>
+                                <li><code>ls -la</code> : Menampilkan semua berkas detail & tersembunyi.</li>
+                                <li><code>mkdir -p dir1/dir2</code> : Membuat struktur direktori bertingkat.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card-cheat">
+                            <h3><i class="fa-solid fa-file-code"></i> Perintah Pembacaan & Operasi Berkas</h3>
+                            <ul class="cheat-list">
+                                <li><code>cat file.txt</code> : Menampilkan isi teks berkas.</li>
+                                <li><code>cat -n file.txt</code> : Menampilkan isi berkas dengan nomor baris.</li>
+                                <li><code>cat f1.txt f2.txt &gt; f3.txt</code> : Menggabungkan berkas ke file baru.</li>
+                                <li><code>echo "teks" &gt; file.txt</code> : Menulis teks baru (overwriting).</li>
+                                <li><code>echo "teks" &gt;&gt; file.txt</code> : Menambah teks di akhir berkas (appending).</li>
+                                <li><code>touch file.txt</code> : Membuat berkas kosong baru.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card-cheat">
+                            <h3><i class="fa-solid fa-magnifying-glass"></i> Analisis Biner & Filtering</h3>
+                            <ul class="cheat-list">
+                                <li><code>strings binary_file</code> : Ekstrak teks terbaca (ASCII) dari biner.</li>
+                                <li><code>strings app.bin | grep "KEY"</code> : Cari pola teks spesifik dari biner.</li>
+                                <li><code>grep -i "keyword" file.txt</code> : Cari teks tanpa peduli kapitalisasi.</li>
+                                <li><code>head -n 10 file.txt</code> : Tampilkan 10 baris pertama.</li>
+                                <li><code>tail -n 10 file.txt</code> : Tampilkan 10 baris terakhir.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card-cheat">
+                            <h3><i class="fa-solid fa-terminal"></i> Utilitas Terminal</h3>
+                            <ul class="cheat-list">
+                                <li><code>clear</code> : Membersihkan layar terminal.</li>
+                                <li><code>whoami</code> : Menampilkan nama user aktif saat ini.</li>
+                                <li><code>history</code> : Menampilkan riwayat perintah yang pernah diketik.</li>
+                                <li><code>help</code> : Menampilkan panduan bantuan perintah.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
